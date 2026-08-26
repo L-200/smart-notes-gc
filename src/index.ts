@@ -2,9 +2,9 @@ import express from "express"
 import getEnv from "./utils/getEnv.js"
 
 const app = express()
-const env = getEnv
+const env = getEnv()
 
-const PORT = process.env.PORT
+const PORT = env.PORT
 
 app.get("/", (req, res) => {
     res.send("Hello world 3!")

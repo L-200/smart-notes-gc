@@ -1,1 +1,1 @@
-# Smart-notes
+# Smart-notes 1.0
