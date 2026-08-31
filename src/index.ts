@@ -3,7 +3,7 @@ import getEnv from "./utils/getEnv.js"
 
 const app = express()
 const env = getEnv()
-
+// Teste
 const PORT = env.PORT
 
 app.get("/", (req, res) => {
