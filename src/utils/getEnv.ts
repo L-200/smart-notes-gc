@@ -1,9 +1,16 @@
-import "dotenv/config"
 import { cleanEnv, port, str } from "envalid"
+import dotenv from "dotenv"
 
-export default function getEnv() {
+dotenv.config({ quiet: true })
+
+function getEnv() {
   return cleanEnv(process.env, {
-    PORT: port({ default: 3333 }),
-    CLAUDE_API: str({ default: "" }),
+    PORT: port({ default: 4444 }),
+    NODE_ENV: str({
+      default: "development",
+      choices: ["development", "production", "test"],
+    }),
   })
 }
+
+export default getEnv
