@@ -1,13 +1,17 @@
 import express from "express"
 import helmet from "helmet"
+import morgan from "morgan"
+
 import getEnv from "./utils/getEnv.js"
 import router from "./router/router.js"
 
 const app = express()
 const env = getEnv()
-const PORT = env.PORT
 
+app.use(morgan("combined"))
 app.use(helmet())
 app.use(router)
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
+app.listen(env.PORT, () => {
+  console.log(`Server running on port ${env.PORT}`)
+})
