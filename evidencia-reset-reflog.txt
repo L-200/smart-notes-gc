@@ -1,0 +1,59 @@
+* 502e16f (HEAD -> recuperacao) D
+* 7b81a0e (feat/feat5) C
+* 25f3a40 B
+* ed5dd3f A
+* 9e6f744 (origin/main, origin/HEAD, main) add do morgan
+| * 8a1fbfa (origin/feat/morgan, feat/morgan) add do morgan
+|/  
+* 75840b6 feat 4
+| * 1bf2ffa (origin/feat/feat4, feat/feat4) feat 4
+|/  
+* 2beb395 Feat/feat3 (#4)
+| * 5f85723 (origin/feat/feat3, feat/feat3) C3.2
+| * c002a27 C3.1
+|/  
+*   200f433 Merge pull request #3 from L-200/feat/feat2
+|\  
+| *   5559c2a (origin/feat/feat2, feat/feat2) Merge remote-tracking branch 'origin/main' into feat/feat2
+| |\  
+| |/  
+|/|   
+* |   6456b5c Merge pull request #2 from L-200/feat/feat1
+|\ \  
+| * | aaf9f9a (origin/feat/feat1, feat/feat1) C1.2
+| * | 2d633c6 C1.1
+* | |   89b24d5 Merge pull request #1 from L-200/feat/helmet
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 57d8c18 (origin/feat/helmet) install and configuration helmet
+|/ /  
+| * 1acaec2 C2.2
+| * 2323355 C2.1
+|/  
+* 36fc892 (fix/getEnvs) retornando o getEnvs para o estado do professor
+* 06f60bf (feat/router) create router
+*   eaba14d Merge branch 'chore/prettier'
+|\  
+| * c460586 (chore/prettier) index.ts com as correções do prettier
+| * d734696 para acompanhar o professor
+* | 4326c54 teste de merge
+|/  
+* 7841673 instalação e configuração do prettier
+* 40c457e (chore/eslint) Instalação e configuração do eslint
+* d26347f Add version to README
+* db0434f Validate variables
+* a0877d5 Titulo do readme
+* 084815f First commit
+* 4c2deaa testando
+* 1f382c7 configura projeto
+502e16f HEAD@{0}: checkout: moving from feat/feat5 to recuperacao
+7b81a0e HEAD@{1}: reset: moving to HEAD~1
+502e16f HEAD@{2}: reset: moving to 502e16f
+7b81a0e HEAD@{3}: reset: moving to HEAD~1
+502e16f HEAD@{4}: reset: moving to 502e16f
+7b81a0e HEAD@{5}: reset: moving to HEAD~1
+502e16f HEAD@{6}: reset: moving to 502e16f
+7b81a0e HEAD@{7}: reset: moving to 7b81a0e
+502e16f HEAD@{8}: commit: D
+7b81a0e HEAD@{9}: commit: C
