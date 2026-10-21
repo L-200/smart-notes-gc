@@ -4,6 +4,10 @@ dist
 logs/*
 !logs/.gitkeep
 .vscode
-/src/generated/prisma
 
 /src/generated/prisma
+
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

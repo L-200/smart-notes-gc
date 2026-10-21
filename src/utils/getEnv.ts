@@ -1,4 +1,4 @@
-import { cleanEnv, port, str } from "envalid"
+import { cleanEnv, port, str, url } from "envalid"
 import dotenv from "dotenv"
 
 dotenv.config({ quiet: true })
@@ -10,6 +10,7 @@ function getEnv() {
       default: "development",
       choices: ["development", "production", "test"],
     }),
+    DATABASE_URL: url(),
   })
 }
 

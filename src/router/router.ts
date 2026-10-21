@@ -1,13 +1,8 @@
 import { Router } from "express"
+import noteRouter from "../resources/note/note.router.js"
 
 const router = Router()
 
-router.get("/", (req, res) => {
-  res.send("Hello world 67!")
-})
-
-router.get("/about", (req, res) => {
-  res.send("Página about 2")
-})
+router.use("/notes", noteRouter)
 
 export default router
