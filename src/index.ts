@@ -10,6 +10,8 @@ const env = getEnv()
 
 app.use(morgan("combined"))
 app.use(helmet())
+
+app.use(express.json())
 app.use(router)
 
 app.listen(env.PORT, () => {

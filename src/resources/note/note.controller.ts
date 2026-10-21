@@ -1,5 +1,6 @@
 import { type Request, type Response } from "express"
-import { getNotes } from "./note.service.js"
+import { createNotes, getNotes } from "./note.service.js"
+import type { createNoteDto } from "./note.types.js"
 
 const index = async (req: Request, res: Response) => {
   try {
@@ -10,7 +11,16 @@ const index = async (req: Request, res: Response) => {
     res.status(500).send(err)
   }
 }
-const create = async (req: Request, res: Response) => {}
+const create = async (req: Request, res: Response) => {
+  const data = req.body as createNoteDto
+  try {
+    const note = await createNotes(data)
+    res.status(201).json(note)
+  } catch (err) {
+    console.log(err)
+    res.status(500).send(err)
+  }
+}
 const read = async (req: Request, res: Response) => {}
 const update = async (req: Request, res: Response) => {}
 const remove = async (req: Request, res: Response) => {}

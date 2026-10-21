@@ -2,6 +2,7 @@ import { PrismaClient } from "../../generated/prisma/client.js"
 import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 
 import getEnv from "../../utils/getEnv.js"
+import type { createNoteDto } from "./note.types.js"
 
 const env = getEnv()
 const adapter = new PrismaMariaDb(env.DATABASE_URL)
@@ -11,4 +12,6 @@ export const getNotes = async () => {
   return prisma.note.findMany()
 }
 
-export const createNotes = () => {}
+export const createNotes = (data: createNoteDto) => {
+  return prisma.note.create({ data })
+}
