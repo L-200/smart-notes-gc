@@ -3,6 +3,10 @@ import noteRouter from "../resources/note/note.router.js"
 
 const router = Router()
 
+router.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" })
+})
+
 router.use("/notes", noteRouter)
 
 export default router

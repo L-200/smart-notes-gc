@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prestart": "prisma generate",
     "start": "tsx watch src/index.ts",
+    "prebuild": "prisma generate",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "start:prod": "node dist/index.js",
