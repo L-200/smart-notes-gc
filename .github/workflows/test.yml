@@ -1,0 +1,21 @@
+name: Run tests
+on:
+  push:
+    branches: [chore/typecheck]
+  pull_request:
+    branches: [main]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@7
+      - name: Install NodeJS
+        uses: actions/setup-node@7
+      - name: Create enviroment
+        run: cp .env.tests .env
+      - name: Run docker compose
+        run: docker compose -d --wait db api-tests
+      - name: Print containers
+        run: docker ps
