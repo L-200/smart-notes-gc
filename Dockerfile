@@ -22,3 +22,12 @@ RUN npm ci
 ENV NODE_ENV=development
 EXPOSE 3333
 CMD ["npm", "start"]
+
+FROM node:24-alpine3.23 AS tests
+WORKDIR /app
+COPY package*json .
+RUN npm ci
+COPY . .
+ENV NODE_ENV=test
+EXPOSE 3333
+CMD ["npm", "start"]

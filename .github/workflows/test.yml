@@ -13,6 +13,8 @@ jobs:
         uses: actions/checkout@v7
       - name: Install NodeJS
         uses: actions/setup-node@v7
+        with:
+          node-version: 26
       - name: Create enviroment
         run: cp .env.tests .env
       - name: Run docker compose

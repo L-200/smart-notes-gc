@@ -2,7 +2,7 @@ services:
   api-tests:
     build:
       context: .
-      target: development
+      target: tests
     restart: always
     env_file:
       - ./.env
@@ -13,9 +13,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    volumes:
-      - .:/app
-      - /app/node_modules
     healthcheck:
       test:
         - CMD-SHELL
