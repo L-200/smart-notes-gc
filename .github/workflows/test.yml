@@ -19,5 +19,5 @@ jobs:
         run: cp .env.tests .env
       - name: Run docker compose
         run: docker compose up -d --wait db api-tests
-      - name: Print containers
-        run: docker ps
+      - name: Run tests
+        run: docker compose exec -T api-tests npm test

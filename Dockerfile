@@ -28,6 +28,7 @@ WORKDIR /app
 COPY package*json .
 RUN npm ci
 COPY . .
+RUN npx prisma generate
 ENV NODE_ENV=test
 EXPOSE 3333
 CMD ["npm", "start"]
