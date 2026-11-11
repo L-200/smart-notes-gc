@@ -1,6 +1,7 @@
 name: Testes de contextos
 on:
   workflow_dispatch:
+
 jobs:
   print-context:
     runs-on: ubuntu-latest
