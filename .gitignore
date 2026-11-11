@@ -11,3 +11,5 @@ logs/*
 .claude/
 .windsurf/
 skills-lock.json
+.vitest/
+/coverage
