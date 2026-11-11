@@ -1,0 +1,23 @@
+name: Testes de calcularDesconto
+on:
+  push:
+    branches: [feat/desconto]
+  pull_request:
+    branches: [main]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Install NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Create enviroment
+        run: cp .env.tests .env
+      - name: Run docker compose
+        run: docker compose up -d --wait db api-tests
+      - name: Run tests
+        run: docker compose exec -T api-tests npx vitest run src/utils/calcularDesconto.test.ts
