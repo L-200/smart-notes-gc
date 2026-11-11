@@ -3,7 +3,10 @@ on:
   push:
     branches: [feat/desconto]
   pull_request:
+    types: [opened, reopened]
     branches: [main]
+    paths:
+      - "src/resources"
 
 jobs:
   run-tests:
