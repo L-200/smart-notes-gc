@@ -17,24 +17,40 @@ jobs:
       - name: Install NodeJS
         uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version: "24"
+          cache: npm
       - name: Create enviroment
         run: cp .env.tests .env
-      - name: Run docker compose
+
+      - name: Run docker compose (Ubuntu)
+        if: runner.os == 'Linux'
         run: docker compose up -d --wait db api-tests
-      - name: Run tests
-        id: run-vitest
+      - name: Run tests (Ubuntu)
+        id: run-vitest-linux
+        if: runner.os == 'Linux'
         run: docker compose exec -T api-tests npm test
-      - name: Copy vitest reports
-        if: failure() && steps.run-vitest.outcome == 'failure'
+      - name: Copy vitest reports (Ubuntu)
+        if: failure() && steps.run-vitest-linux.outcome == 'failure'
         run: |
           docker compose cp api-tests:/app/.vitest ./.vitest
           docker compose cp api-tests:/app/coverage ./coverage
+
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        run: npm ci
+      - name: Generate Prisma client (Windows)
+        if: runner.os == 'Windows'
+        run: npx prisma generate
+      - name: Run tests (Windows)
+        id: run-vitest-windows
+        if: runner.os == 'Windows'
+        run: npm test
+
       - name: Upload vitest reports
-        if: failure() && steps.run-vitest.outcome == 'failure'
+        if: failure() && (steps.run-vitest-linux.outcome == 'failure' || steps.run-vitest-windows.outcome == 'failure')
         uses: actions/upload-artifact@v7
         with:
-          name: tests-reports
+          name: tests-reports-${{ matrix.operating-system }}
           path: |
             .vitest
             coverage
