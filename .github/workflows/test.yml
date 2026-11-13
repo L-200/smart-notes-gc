@@ -7,7 +7,10 @@ on:
 
 jobs:
   run-tests:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        operating-system: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.operating-system }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -20,4 +23,18 @@ jobs:
       - name: Run docker compose
         run: docker compose up -d --wait db api-tests
       - name: Run tests
+        id: run-vitest
         run: docker compose exec -T api-tests npm test
+      - name: Copy vitest reports
+        if: failure() && steps.run-vitest.outcome == 'failure'
+        run: |
+          docker compose cp api-tests:/app/.vitest ./.vitest
+          docker compose cp api-tests:/app/coverage ./coverage
+      - name: Upload vitest reports
+        if: failure() && steps.run-vitest.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: tests-reports
+          path: |
+            .vitest
+            coverage
