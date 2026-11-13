@@ -11,8 +11,8 @@ jobs:
       - name: Print some data
         run: |
           echo "github: ${{toJson(github)}}"
-          echo "github: ${{toJson(job)}}"
-          echo "github: ${{toJson(steps)}}"
-          echo "github: ${{toJson(env)}}"
-          echo "github: ${{toJson(secrets)}}"
-          echo "github: ${{toJson(vars)}}"
+          echo "job: ${{toJson(job)}}"
+          echo "steps: ${{toJson(steps)}}"
+          echo "env: ${{toJson(env)}}"
+          echo "secrets: ${{toJson(secrets)}}"
+          echo "vars: ${{toJson(vars)}}"

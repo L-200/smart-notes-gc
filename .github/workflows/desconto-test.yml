@@ -1,12 +1,10 @@
 name: Testes de calcularDesconto
 on:
-  push:
-    branches: [feat/desconto]
   pull_request:
     types: [opened, reopened]
     branches: [main]
     paths:
-      - "src/resources"
+      - "src/resources/**"
 
 jobs:
   run-tests:
