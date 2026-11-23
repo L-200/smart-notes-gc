@@ -15,3 +15,7 @@ export const getNotes = async () => {
 export const createNotes = (data: createNoteDto) => {
   return prisma.note.create({ data })
 }
+
+export const getNote = async (id: string) => {
+  return prisma.note.findFirst({ where: { id } })
+}
