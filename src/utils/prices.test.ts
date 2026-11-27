@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest"
-import { calcularDesconto } from "./calcularDesconto.js"
+import { calcularDesconto } from "./prices.js"
 
 describe("Testes da calculadora de descontos", () => {
   test("Descontos de preços com 10", () => {
