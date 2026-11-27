@@ -5,7 +5,7 @@ const router = Router()
 router.get("/", noteController.index)
 router.post("/", noteController.create)
 router.get("/:id", noteController.read)
-router.put("/", noteController.update)
+router.put("/:id", noteController.update)
 router.delete("/", noteController.remove)
 
 export default router
