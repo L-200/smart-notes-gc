@@ -1,20 +1,24 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
-title: ''
-labels: ''
+name: Solicitação de funcionalidade
+about: Sugira uma nova funcionalidade ou melhoria para o projeto
+title: '[Feature] '
+labels: enhancement
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Descrição da funcionalidade
+Descreva de forma clara e objetiva o que a nova funcionalidade deve fazer.
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+## Motivação (que problema ela resolve?)
+Explique qual problema ou necessidade dos usuários essa funcionalidade resolve e por que ela é importante.
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Solução proposta
+Descreva como você sugere que a funcionalidade seja implementada (rotas, comportamentos, fluxos ou regras de negócio esperadas).
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+## Critérios de aceitação
+Liste as condições objetivas que precisam ser atendidas para a funcionalidade ser considerada concluída:
+- [ ] Critério 1 (ex: comportamento esperado em caso de sucesso)
+- [ ] Critério 2 (ex: tratamento de erros ou validações necessárias)
+
+## Informações adicionais (ex: protótipos de tela)
+Adicione qualquer outro contexto útil, como protótipos de tela, exemplos de requisições/respostas JSON ou referências.

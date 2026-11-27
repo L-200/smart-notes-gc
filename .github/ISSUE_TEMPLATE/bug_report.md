@@ -1,38 +1,41 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: ''
-labels: ''
+name: Relatório de bug
+about: Reporte um erro ou comportamento inesperado encontrado no sistema
+title: '[Bug] '
+labels: bug
 assignees: ''
-
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Descrição do problema
+Descreva de forma clara e objetiva o erro encontrado e em qual parte do sistema ele ocorre.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Passos para reproduzir
+Liste o passo a passo exato para reproduzir o problema:
+1. Acesse '...'
+2. Execute ou envie '...'
+3. Observe o erro em '...'
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+## Resultado esperado
+Explique qual deveria ser o comportamento correto do sistema.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## Resultado obtido
+Explique o que realmente aconteceu ao seguir os passos acima.
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+## Mensagens de erro (stack trace)
+Cole aqui as mensagens de erro completas, logs do servidor ou stack traces exibidos.
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+```
+Cole o log ou stack trace aqui
+```
 
-**Additional context**
-Add any other context about the problem here.
+## Ambiente (versão, SO, navegador)
+Informe os detalhes do ambiente em que o problema ocorreu:
+- **Versão do sistema / commit:** [ex: v0.1.0]
+- **Sistema Operacional:** [ex: Ubuntu 24.04, Windows 11]
+- **Navegador / Cliente HTTP:** [ex: Chrome 130, Insomnia, curl]
+- **Versão do Node.js:** [ex: 22.x]
+
+## Critérios de aceitação
+Liste as condições que precisam ser atendidas para considerar o bug corrigido:
+- [ ] Condição 1 (ex: API retorna o status HTTP adequado)
+- [ ] Condição 2 (ex: testes automatizados cobrem o cenário do erro)
