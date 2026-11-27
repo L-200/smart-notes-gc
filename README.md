@@ -1,3 +1,5 @@
-# Smart-notes 1.0
+# SmartNotes API
 
-## Teste
+## Descrição
+
+API REST de gerenciamento de notas pessoais desenvolvida na disciplina de Gerência de Configuração.
