@@ -23,3 +23,7 @@ export const getNote = async (id: string) => {
 export const updateNote = async (id: string, data: updateNoteDto) => {
   return prisma.note.update({ where: { id }, data })
 }
+
+export const deleteNote = async (id: string) => {
+  return prisma.note.delete({ where: { id } })
+}
