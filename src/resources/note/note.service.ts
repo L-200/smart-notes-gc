@@ -2,7 +2,7 @@ import { PrismaClient } from "../../generated/prisma/client.js"
 import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 
 import getEnv from "../../utils/getEnv.js"
-import type { createNoteDto } from "./note.types.js"
+import type { createNoteDto, updateNoteDto } from "./note.types.js"
 
 const env = getEnv()
 const adapter = new PrismaMariaDb(env.DATABASE_URL)
@@ -18,4 +18,8 @@ export const createNotes = (data: createNoteDto) => {
 
 export const getNote = async (id: string) => {
   return prisma.note.findUnique({ where: { id } })
+}
+
+export const updateNote = async (id: string, data: updateNoteDto) => {
+  return prisma.note.update({ where: { id }, data })
 }
