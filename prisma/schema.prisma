@@ -13,11 +13,11 @@ datasource db {
 }
 
 model Note {
-  id String @id @default(uuid()) @db.Char(36)
-  title String @db.VarChar(256)
-  content String @db.Text
-  createAt DateTime @default(now()) @map("created_at")
-  updateAt DateTime @updatedAt @map("updated_at")
+  id        String   @id @default(uuid()) @db.Char(36)
+  title     String   @db.VarChar(100)
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("notes")
 }
