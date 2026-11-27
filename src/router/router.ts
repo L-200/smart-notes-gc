@@ -8,5 +8,6 @@ router.get("/health", (_req, res) => {
 })
 
 router.use("/notes", noteRouter)
+router.use("/v1/notes", noteRouter)
 
 export default router
