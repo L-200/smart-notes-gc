@@ -25,6 +25,10 @@ const read = async (req: Request, res: Response) => {
   const id = req.params.id as string
   try {
     const note = await getNote(id)
+    if (!note) {
+      res.status(404).json({ message: "Nota não encontrada" })
+      return
+    }
     res.status(200).json(note)
   } catch (err) {
     console.log(err)
