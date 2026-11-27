@@ -1,4 +1,5 @@
 import { type Request, type Response } from "express"
+import { StatusCodes } from "http-status-codes"
 import { createNotes, getNote, getNotes } from "./note.service.js"
 import type { createNoteDto } from "./note.types.js"
 
@@ -26,13 +27,13 @@ const read = async (req: Request, res: Response) => {
   try {
     const note = await getNote(id)
     if (!note) {
-      res.status(404).json({ message: "Nota não encontrada" })
+      res.status(StatusCodes.NOT_FOUND).json({ message: "Nota não encontrada" })
       return
     }
-    res.status(200).json(note)
+    res.status(StatusCodes.OK).json(note)
   } catch (err) {
     console.log(err)
-    res.status(500).send(err)
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).send(err)
   }
 }
 const update = async (req: Request, res: Response) => {}
