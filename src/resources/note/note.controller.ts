@@ -49,7 +49,7 @@ const update = async (req: Request, res: Response) => {
     }
 
     const note = await updateNote(id, data)
-    res.status(200).json(note)
+    res.status(StatusCodes.OK).json(note)
   } catch (error) {
     console.log(error)
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).send(error)
