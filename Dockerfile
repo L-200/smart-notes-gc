@@ -5,6 +5,7 @@ RUN npm ci
 COPY . .
 RUN npx prisma generate
 RUN npm run build
+EXPOSE 3333
 
 FROM node:24-alpine3.23 AS production
 WORKDIR /app
