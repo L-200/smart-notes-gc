@@ -6,6 +6,6 @@ router.get("/", noteController.index)
 router.post("/", noteController.create)
 router.get("/:id", noteController.read)
 router.put("/:id", noteController.update)
-router.delete("/", noteController.remove)
+router.delete("/:id", noteController.remove)
 
 export default router

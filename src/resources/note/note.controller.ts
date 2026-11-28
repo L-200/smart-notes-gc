@@ -1,6 +1,12 @@
 import { type Request, type Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { createNotes, getNote, getNotes, updateNote } from "./note.service.js"
+import {
+  createNotes,
+  deleteNote,
+  getNote,
+  getNotes,
+  updateNote,
+} from "./note.service.js"
 import type { createNoteDto, updateNoteDto } from "./note.types.js"
 
 const index = async (req: Request, res: Response) => {
@@ -55,6 +61,21 @@ const update = async (req: Request, res: Response) => {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).send(error)
   }
 }
-const remove = async (req: Request, res: Response) => {}
+const remove = async (req: Request, res: Response) => {
+  const id = req.params.id as string
+  try {
+    const existingNote = await getNote(id)
+    if (!existingNote) {
+      res.status(StatusCodes.NOT_FOUND).json({ message: "Nota não encontrada" })
+      return
+    }
+
+    await deleteNote(id)
+    res.status(StatusCodes.NO_CONTENT).send()
+  } catch (err) {
+    console.log(err)
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).send(err)
+  }
+}
 
 export default { index, create, read, update, remove }

@@ -1,13 +1,13 @@
 services:
   api-tests:
+    profiles:
+      - test
     build:
       context: .
       target: tests
     restart: always
     env_file:
       - ./.env
-    ports:
-      - ${HOST_PORT}:${PORT}
     environment:
       - MYSQL_HOST=db
     depends_on:
@@ -40,6 +40,18 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:$${PORT}/health')
+          .then(r => process.exit(r.ok ? 0 : 1))
+          .catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   db:
     image: mysql:8.4
     environment:
@@ -50,7 +62,7 @@ services:
     ports:
       - "${MYSQL_HOST_PORT}:${MYSQL_PORT}"
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mysql:/var/lib/mysql
     healthcheck:
       test:
         - CMD-SHELL
@@ -64,7 +76,8 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
-  pma:
+
+  phpmyadmin:
     image: phpmyadmin
     environment:
       - PMA_HOST=db
@@ -77,4 +90,4 @@ services:
         condition: service_healthy
 
 volumes:
-  mysql-data:
+  mysql:
