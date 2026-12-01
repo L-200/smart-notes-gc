@@ -1,6 +1,6 @@
 FROM node:24-alpine3.23 AS build
 WORKDIR /app
-COPY package*json .
+COPY package*.json .
 RUN npm ci
 COPY . .
 RUN npx prisma generate
@@ -9,7 +9,7 @@ EXPOSE 3333
 
 FROM node:24-alpine3.23 AS production
 WORKDIR /app
-COPY package*json .
+COPY package*.json .
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 ENV NODE_ENV=production
@@ -18,7 +18,7 @@ CMD ["npm", "run", "start:prod"]
 
 FROM node:24-alpine3.23 AS development
 WORKDIR /app
-COPY package*json .
+COPY package*.json .
 RUN npm ci
 ENV NODE_ENV=development
 EXPOSE 3333
@@ -26,7 +26,7 @@ CMD ["npm", "start"]
 
 FROM node:24-alpine3.23 AS tests
 WORKDIR /app
-COPY package*json .
+COPY package*.json .
 RUN npm ci
 COPY . .
 RUN npx prisma generate
