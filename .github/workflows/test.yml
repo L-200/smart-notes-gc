@@ -54,3 +54,4 @@ jobs:
           path: |
             .vitest
             coverage
+          include-hidden-files: true
