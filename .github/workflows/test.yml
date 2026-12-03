@@ -33,7 +33,7 @@ jobs:
         if: failure() && steps.run-vitest-linux.outcome == 'failure'
         run: |
           docker compose cp api-tests:/app/.vitest ./.vitest
-          docker compose cp api-tests:/app/coverage ./coverage
+          docker compose cp api-tests:/app/coverage ./coverage || true
 
       - name: Install dependencies (Windows)
         if: runner.os == 'Windows'
