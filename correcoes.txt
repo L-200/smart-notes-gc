@@ -1,7 +1,7 @@
 CORREÇÃO DOS EXERCÍCIOS - GERÊNCIA DE CONFIGURAÇÃO
 Aluno(a): Lucas de Souza Cerveira Pereira
 
-Nota obtida no trabalho prático (média das notas dos módulos): 8.94
+Nota obtida no trabalho prático (média das notas dos módulos): 9.44
 
 ======================================================================
 Controle de Versões com Git
@@ -152,7 +152,7 @@ Critério 2: Os testes são executados em máquinas Ubuntu e Windows.
 
 ======================================================================
 Gerenciamento de Mudanças
-Média do módulo: 6.75
+Média do módulo: 8.75
 ======================================================================
 
 Exercício 1
@@ -169,12 +169,12 @@ Critério 2: Os templates foram testados com a abertura de uma issue de cada tip
 
 Exercício 3
 -----------
-Nota: 7.0
+Nota: 10.0
 Critério 1: A issue da rota GET /v1/notes/:id foi registrada corretamente e a rota foi implementada.
-Critério 2: A mudança não foi integrada por pull request revisado, com fechamento automático da issue, conforme o enunciado.
+Critério 2: A mudança foi integrada por pull request revisado, com fechamento automático da issue.
 
 Exercício 4
 -----------
-Nota: 5.0
-Critério 1: A rota PUT /v1/notes/:id não foi desenvolvida e integrada à develop conforme o enunciado.
-Critério 2: A versão 0.2.0 não foi lançada com branch de release, tag anotada e integração na main e na develop.
+Nota: 10.0
+Critério 1: A rota PUT /v1/notes/:id foi desenvolvida em uma branch de feature e integrada à develop por pull request revisado.
+Critério 2: A versão 0.2.0 foi lançada com branch de release, tag anotada e integração na main e na develop.
