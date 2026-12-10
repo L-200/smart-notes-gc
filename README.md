@@ -92,3 +92,7 @@ npm test               # Testes automatizados com cobertura (Vitest)
 npm run build          # Gera Prisma Client e compila para dist/
 npm start              # Inicia o servidor em modo watch
 ```
+
+## Agradecimento
+
+Obrigado pelo período incrível, professor David! Aprendi muita coisa com o senhor, espero vê-lo novamente em Desenvolvimento Web
